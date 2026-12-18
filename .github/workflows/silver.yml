@@ -23,12 +23,12 @@ jobs:
     if: github.event.schedule == '17,47 * * * *' || github.event_name == 'workflow_dispatch'
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0   # keepalive에서 마지막 커밋 시각 조회 및 push 안정성 확보
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
@@ -36,7 +36,7 @@ jobs:
         run: pip install requests beautifulsoup4 lxml
 
       - name: Restore cache (silver & gold state)
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             last_silver_state.txt
@@ -55,7 +55,7 @@ jobs:
         run: python silver_bot.py
 
       - name: Save cache (silver & gold state)
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             last_silver_state.txt
